@@ -1,0 +1,65 @@
+//INSERT CUSTOMER
+INSERT INTO Customers (Name, Email, Phone, Address) 
+VALUES 
+('John Doe', 'john@example.com', '9876543210', '123 Main St'),
+('Alice Smith', 'alice@example.com', NULL, '456 Park Ave'), -- Phone is NULL
+('Bob Brown', 'bob@example.com', '9123456789', NULL); -- Address is NULL
+
+//INSERT CATEGORIES
+INSERT INTO Categories (CategoryName) 
+VALUES ('Electronics'), ('Fashion'), ('Groceries');
+
+
+//INSERT PRODUCTS
+INSERT INTO Products (ProductName, Price, Stock) 
+VALUES 
+('Smartphone', 25000.00, 50),
+('T-Shirt', 500.00, 200),
+('Rice Bag 10kg', 800.00, NULL); -- Stock is NULL (to handle later)
+
+//INSERT ORDER
+INSERT INTO Orders (CustomerID, OrderDate, TotalAmount) 
+VALUES 
+(1, '2025-08-01', 25500.00),
+(2, '2025-08-02', 500.00);
+
+//INSERT ORDER DETAILS
+INSERT INTO OrderDetails (OrderID, ProductID, Quantity, Price) 
+VALUES 
+(1, 1, 1, 25000.00), -- Smartphone
+(1, 2, 1, 500.00),   -- T-Shirt
+(2, 2, 1, 500.00);   -- T-Shirt
+
+
+//INSERT PRODUCT CATEGORIES
+INSERT INTO ProductCategory (ProductID, CategoryID) 
+VALUES 
+(1, 1), -- Smartphone → Electronics
+(2, 2), -- T-Shirt → Fashion
+(3, 3); -- Rice Bag → Groceries
+
+
+-----------------------------------------------------------------------------
+
+//UPDATE STOCK FOR PRODUCT WITH NULL
+UPDATE Products 
+SET Stock = 100 
+WHERE ProductID = 3; -- Updating Rice Bag stock from NULL to 100
+
+//UPDATE CUSTOMER ADDRESS
+UPDATE Customers 
+SET Address = '789 Lake View' 
+WHERE CustomerID = 3; -- Bob Brown had NULL address earlier
+
+
+--------------------------------------------------------------------------------
+
+//DELETE A CUSTOMER RECORD
+DELETE FROM Customers 
+WHERE CustomerID = 2; -- Deletes Alice Smith's record
+
+//DELETE A PRODUCT FROM CATEGORY MAPPING
+DELETE FROM ProductCategory 
+WHERE ProductID = 2 AND CategoryID = 2; -- Remove T-Shirt from Fashion category
+
+
